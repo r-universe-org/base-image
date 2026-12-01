@@ -177,10 +177,10 @@ COPY Rprofile /etc/R/Rprofile.site
 RUN R -e 'install.packages("tinytex");tinytex::install_tinytex(bundle="TinyTeX")' && \
     tlmgr update --self && \
     tlmgr option repository https://ctan.math.illinois.edu/systems/texlive/tlnet &&\
-    tlmgr install inputenx &&\
-    tlmgr install pstricks &&\
-    tlmgr install bera &&\
-    tlmgr install fancybox
+    tlmgr install inputenx pstricks bera fancybox changepage marginfix nowidow parnotes placeins titling
+
+# Run pdflatex/xelatex via tinytex, which installs missing LaTeX packages
+COPY pdftinytex tinyxelatex /usr/local/bin/
 
 # Assert we got the PPA version
 RUN R -e "stopifnot(getRversion() >= '4.6.1')"
