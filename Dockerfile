@@ -177,7 +177,7 @@ COPY Rprofile /etc/R/Rprofile.site
 RUN R -e 'install.packages("tinytex");tinytex::install_tinytex(bundle="TinyTeX")' && \
     tlmgr update --self && \
     tlmgr option repository https://ctan.math.illinois.edu/systems/texlive/tlnet &&\
-    tlmgr install inputenx pstricks bera fancybox changepage marginfix nowidow parnotes placeins titling
+    tlmgr install inputenx pstricks bera fancybox changepage marginfix nowidow parnotes placeins titling pdfcrop
 
 # Run pdflatex/xelatex via tinytex, which installs missing LaTeX packages
 COPY pdftinytex tinyxelatex /usr/local/bin/
